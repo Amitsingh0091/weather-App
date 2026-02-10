@@ -1,10 +1,10 @@
-const apiKey = "1e245d0b12ec63c21d060693a118d44c";
+const apiKey = "2echdfjhfjk843ifiji";
 
 const cityInput = document.getElementById("cityInput");
 const searchBtn = document.getElementById("searchBtn");
 const error = document.getElementById("error");
 
-// Enter key
+
 cityInput.addEventListener("keydown", e=>{
   if(e.key==="Enter") getWeather();
 });
@@ -39,13 +39,13 @@ async function getWeather(){
     document.getElementById("sunset").textContent =
       new Date(data.sys.sunset*1000).toLocaleTimeString();
 
-    /* Forecast (Next Day) */
+    /* (Next Day) weather*/
     const fres = await fetch(
       `https://api.openweathermap.org/data/2.5/forecast?q=${city}&units=metric&appid=${apiKey}`
     );
     const fdata = await fres.json();
 
-    const tomorrow = fdata.list[8]; // ~24 hours later
+    const tomorrow = fdata.list[8];
     document.getElementById("nextTemp").textContent =
       "Temp: "+Math.round(tomorrow.main.temp)+" °C";
     document.getElementById("nextCond").textContent =
